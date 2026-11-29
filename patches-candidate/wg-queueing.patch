@@ -1,4 +1,4 @@
-From 880954390cb0ca3385a747128b06275b8b11190a Mon Sep 17 00:00:00 2001
+From 786eafb065ad197b57bc19da49cececa5def94f8 Mon Sep 17 00:00:00 2001
 From: Aibing Chen <chenaibing@cmss.chinamobile.com>
 Date: Sun, 29 Nov 2026 15:51:46 +0800
 Subject: [PATCH net] wireguard: queueing: use READ_ONCE() and WRITE_ONCE() for
@@ -22,6 +22,7 @@ WRITE_ONCE() like the sibling function does.
 
 Reported-by: syzbot+75273239c9ffd7dc304f@syzkaller.appspotmail.com
 Closes: https://lore.kernel.org/all/6a859c89.f7a79266.2f965f.003e.GAE@google.com/
+Fixes: e7096c131e51 ("net: WireGuard secure network tunnel")
 Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
 ---
  drivers/net/wireguard/queueing.h | 8 +++++---
