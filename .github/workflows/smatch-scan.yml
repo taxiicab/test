@@ -42,6 +42,21 @@ jobs:
             --format='%H%n%ad%n%s' --date=iso > ci-logs-smatch/base.txt
           cat ci-logs-smatch/base.txt
 
+      - name: Apply candidate patches
+        run: |
+          cd "$RUNNER_TEMP/linux"
+          shopt -s nullglob
+          : > "$GITHUB_WORKSPACE/ci-logs-smatch/apply.log"
+          for p in "$GITHUB_WORKSPACE"/patches-candidate/*.patch; do
+            name=$(basename "$p")
+            if git apply -v "$p" >> "$GITHUB_WORKSPACE/ci-logs-smatch/apply.log" 2>&1; then
+              echo "OK   $name" >> "$GITHUB_WORKSPACE/ci-logs-smatch/apply.log"
+            else
+              echo "FAIL $name" >> "$GITHUB_WORKSPACE/ci-logs-smatch/apply.log"
+            fi
+          done
+          cat "$GITHUB_WORKSPACE/ci-logs-smatch/apply.log"
+
       - name: Configure kernel
         run: |
           cd "$RUNNER_TEMP/linux"
