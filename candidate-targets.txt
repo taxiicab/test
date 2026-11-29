@@ -1,1 +1,3 @@
-drivers/hid/hid-steam.o
+drivers/net/wireguard/queueing.o
+drivers/net/wireguard/send.o
+drivers/net/wireguard/receive.o
