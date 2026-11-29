@@ -11,24 +11,26 @@ permissions:
 jobs:
   scan:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 120
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install build dependencies and sparse/smatch
+      - name: Install build dependencies
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq build-essential bc bison flex \
-            libssl-dev libelf-dev libncurses-dev zstd sparse || true
-          sudo apt-get install -y -qq smatch || echo "smatch not packaged"
+            libssl-dev libelf-dev libncurses-dev zstd \
+            libsqlite3-dev libxml2-dev pkg-config git
 
-      - name: Report checker versions
+      - name: Build smatch
         run: |
           mkdir -p ci-logs-smatch
-          (smatch --version || true) > ci-logs-smatch/version.txt 2>&1
-          (sparse --version || true) >> ci-logs-smatch/version.txt 2>&1
+          git clone --depth 1 https://github.com/error27/smatch.git "$RUNNER_TEMP/smatch"
+          make -C "$RUNNER_TEMP/smatch" -j"$(nproc)" > ci-logs-smatch/smatch-build.log 2>&1
+          echo "$RUNNER_TEMP/smatch" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/smatch/smatch" --version > ci-logs-smatch/version.txt 2>&1 || true
           cat ci-logs-smatch/version.txt
 
       - name: Fetch kernel source
@@ -46,22 +48,16 @@ jobs:
           make allmodconfig
           make -j"$(nproc)" prepare > "$GITHUB_WORKSPACE/ci-logs-smatch/prepare.log" 2>&1
 
-      - name: Run checker over targets
+      - name: Run smatch over targets
         run: |
           cd "$RUNNER_TEMP/linux"
           : > "$GITHUB_WORKSPACE/ci-logs-smatch/scan.log"
-          if smatch --version >/dev/null 2>&1; then
-            CHECKER=smatch
-          else
-            CHECKER=sparse
-          fi
-          echo "checker: $CHECKER" >> "$GITHUB_WORKSPACE/ci-logs-smatch/scan.log"
           rc=0
           while IFS= read -r obj; do
             [ -z "$obj" ] && continue
             case "$obj" in \#*) continue ;; esac
             echo "=== $obj" >> "$GITHUB_WORKSPACE/ci-logs-smatch/scan.log"
-            make C=1 CHECK="$CHECKER" -j"$(nproc)" "$obj" \
+            make C=1 CHECK=smatch -j"$(nproc)" "$obj" \
               >> "$GITHUB_WORKSPACE/ci-logs-smatch/scan.log" 2>&1 || rc=1
           done < "$GITHUB_WORKSPACE/smatch-targets.txt"
           echo "RESULT=$rc" >> "$GITHUB_WORKSPACE/ci-logs-smatch/scan.log"
@@ -76,5 +72,5 @@ jobs:
           git config user.email "kbuild-ci@users.noreply.github.com"
           git checkout -B ci-logs-smatch
           git add -f ci-logs-smatch
-          git commit -m "ci: smatch/sparse scan for ${GITHUB_SHA}" || echo "nothing to commit"
+          git commit -m "ci: smatch scan for ${GITHUB_SHA}" || echo "nothing to commit"
           git push --force origin ci-logs-smatch
