@@ -1,1 +1,1 @@
-drivers/input/touchscreen/ili210x.o
+drivers/input/keyboard/atkbd.o
