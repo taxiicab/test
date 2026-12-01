@@ -113,6 +113,7 @@ jobs:
         continue-on-error: true
         run: |
           set -eux
+          mkdir -p diag
           ROOT="$PWD/rootfs"
           rm -rf "$ROOT"
           mkdir -p "$ROOT"/{bin,sbin,proc,sys,dev,tmp,lib,lib64}
@@ -139,12 +140,13 @@ jobs:
           set -eux
           test -f initramfs.cpio.gz
           test -f bzImage/bzImage
+          { ls -l bzImage/ initramfs.cpio.gz; file bzImage/bzImage; } 2>&1 | tee diag/boot-info.log
           QEMU=qemu-system-x86_64
           COMMON="-m 2048 -smp 2 -kernel bzImage/bzImage -initrd initramfs.cpio.gz \
                   -nographic -no-reboot -serial mon:stdio"
 
           $QEMU $COMMON \
-            -append "console=ttyS0 rds.ip=10.0.0.2" \
+            -append "console=ttyS0,115200 earlycon=uart8250,io,0x3f8,115200n8 ignore_loglevel rds.ip=10.0.0.2" \
             -netdev socket,id=n0,listen=127.0.0.1:2345 \
             -device virtio-net-pci,netdev=n0 \
             > server.log 2>&1 &
@@ -152,7 +154,7 @@ jobs:
 
           sleep 20
           timeout 240 $QEMU $COMMON \
-            -append "console=ttyS0 rds.ip=10.0.0.1 rds.peer=10.0.0.2 rds.probe=192.168.9.1" \
+            -append "console=ttyS0,115200 earlycon=uart8250,io,0x3f8,115200n8 ignore_loglevel rds.ip=10.0.0.1 rds.peer=10.0.0.2 rds.probe=192.168.9.1" \
             -netdev socket,id=n0,connect=127.0.0.1:2345 \
             -device virtio-net-pci,netdev=n0 \
             > client.log 2>&1 || true
