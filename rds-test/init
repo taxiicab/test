@@ -2,11 +2,14 @@
 # init for the RDS lockdep test VM.
 #
 # Kernel command line supplies:
-#   rds.ip=<local address>     address of the ib-capable netdev
-#   rds.peer=<peer address>    optional, for the client
-#   rds.probe=<probe address>  optional, for the client
+#   rds.ip=<local address>   address of the ib-capable netdev
+#   rds.mode=self            run both endpoints in this VM (self connect)
+#   rds.probe=<probe addr>   address that is not on an RDMA device
 #
-# The kernel image carries RDS, RDS_RDMA and RDMA_RXE built in.
+# Self connect is required: lockdep only sees a cycle when the active
+# (bind -> rdma_destroy_id -> handler_mutex under rds_trans_sem) and the
+# passive (handler_mutex -> rds_conn_create -> rds_trans_sem) paths run in
+# the same kernel.
 
 export PATH=/bin:/sbin:/usr/bin:/usr/sbin
 
@@ -21,17 +24,18 @@ echo "=== rds-test init ==="
 cat /proc/cmdline
 
 LOCAL=
-PEER=
 PROBE=
+MODE=
 for arg in $(cat /proc/cmdline); do
 	case "$arg" in
 	rds.ip=*)    LOCAL=${arg#rds.ip=} ;;
-	rds.peer=*)  PEER=${arg#rds.peer=} ;;
 	rds.probe=*) PROBE=${arg#rds.probe=} ;;
+	rds.mode=*)  MODE=${arg#rds.mode=} ;;
 	esac
 done
+[ -n "$LOCAL" ] || LOCAL=10.0.0.1
+[ -n "$PROBE" ] || PROBE=192.168.9.1
 
-# Bring up the virtio netdev that RXE will use.
 for i in $(seq 1 20); do
 	[ -e /sys/class/net/eth0 ] && break
 	sleep 0.2
@@ -40,30 +44,23 @@ ip link set eth0 up
 ip addr add "$LOCAL/24" dev eth0
 echo "eth0: $(ip -4 addr show dev eth0 | tr '\n' ' ')"
 
-# Create the soft-RoCE device on top of eth0.
 rdma link add rxe0 type rxe netdev eth0 || echo "rdma link add failed"
 sleep 1
 rdma link show || true
 
-# A local address that is not on any RDMA device, for the probe path.
 ip addr add 192.168.9.1/32 dev lo || true
 
-if [ -n "$PEER" ]; then
-	# client role
-	sleep 2
-	echo "=== client start ==="
-	rds-client "$LOCAL" "$PEER" "$PROBE"
-else
-	# server role
-	echo "=== server start ==="
-	rds-server "$LOCAL" &
-	wait
-fi
+echo "=== server+client (self connect) ==="
+rds-server "$LOCAL" &
+SERVER=$!
+sleep 3
+rds-client "$LOCAL" "$LOCAL" "$PROBE"
+wait $SERVER
 
 sync
 sleep 1
 echo "=== rds-test dmesg (lockdep/locking) ==="
-dmesg | grep -iE "circular locking|lockdep|WARNING|rds|RDMA|rxe|handler_mutex|rds_trans_sem" | tail -n 200
+dmesg | grep -iE "circular locking|lockdep|WARNING|rds|RDMA|rxe|handler_mutex|rds_trans_sem" | tail -n 300
 sync
 echo "=== rds-test finished ==="
 poweroff -f
