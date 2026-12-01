@@ -32,6 +32,7 @@ jobs:
 
       - name: Install build dependencies
         run: |
+          echo 'Acquire::Retries "5";' | sudo tee /etc/apt/apt.conf.d/80-retries
           sudo apt-get update
           sudo apt-get install -y build-essential flex bison bc libelf-dev \
             libssl-dev libmnl-dev libcap-dev libbpf-dev pkg-config
@@ -77,6 +78,7 @@ jobs:
 
   run:
     needs: kernel
+    if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
@@ -88,6 +90,7 @@ jobs:
 
       - name: Install runtime dependencies
         run: |
+          echo 'Acquire::Retries "5";' | sudo tee /etc/apt/apt.conf.d/80-retries
           sudo apt-get update
           sudo apt-get install -y qemu-system-x86 busybox-static cpio \
             build-essential libmnl-dev libcap-dev libelf-dev libbpf-dev \
