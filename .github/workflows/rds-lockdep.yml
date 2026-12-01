@@ -1,0 +1,181 @@
+name: rds-lockdep
+
+# Runtime verification of the RDS lockdep fix:
+#   build a PROVE_LOCKING kernel with RDS + RDS_RDMA + RDMA_RXE built in,
+#   boot two QEMU VMs connected by a socket LAN, create a soft-RoCE device
+#   on each, establish an RDS connection (active + passive CM paths) and
+#   then bind a socket to a non-IB address to reach
+#   rds_ib_laddr_check_cm() -> rdma_destroy_id().
+#
+# The "base" variant builds mainline, the "patched" variant applies
+# patches-candidate/rds-v5-final.patch.  The base variant is expected to
+# print "possible circular locking dependency" and the patched one not to.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [base, patched]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential flex bison bc libelf-dev \
+            libssl-dev libmnl-dev libcap-dev libbpf-dev pkg-config \
+            qemu-system-x86 busybox-static cpio
+
+      - name: Clone mainline
+        run: |
+          git clone --depth 1 https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git linux
+          cd linux
+          git rev-parse HEAD
+
+      - name: Apply RDS patch
+        if: matrix.variant == 'patched'
+        run: |
+          cd linux
+          git apply -v "$GITHUB_WORKSPACE/patches-candidate/rds-v5-final.patch"
+
+      - name: Configure kernel
+        run: |
+          cd linux
+          make defconfig
+          ./scripts/config \
+            -e RDS -e RDS_RDMA -e RDS_TCP \
+            -e INFINIBAND -e INFINIBAND_VIRT_DMA -e RDMA_RXE \
+            -e PROVE_LOCKING -e DEBUG_LOCK_ALLOC -e LOCKDEP \
+            -e DEBUG_KERNEL -e DEBUG_ATOMIC_SLEEP \
+            -e VIRTIO_NET -e VIRTIO_PCI -e VIRTIO_MMIO \
+            -e DEVTMPFS -e DEVTMPFS_MOUNT -e TMPFS \
+            -d KASAN -d DEBUG_INFO
+          make olddefconfig
+          grep -E "CONFIG_(RDS|RDMA_RXE|PROVE_LOCKING|VIRTIO_NET)=" .config || true
+
+      - name: Build kernel
+        run: |
+          cd linux
+          make -j"$(nproc)" bzImage
+
+      - name: Save bzImage
+        uses: actions/upload-artifact@v4
+        with:
+          name: bzImage-${{ matrix.variant }}
+          path: linux/arch/x86/boot/bzImage
+          if-no-files-found: error
+
+  run:
+    needs: kernel
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [base, patched]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install runtime dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-x86 busybox-static cpio \
+            build-essential libmnl-dev libcap-dev libelf-dev libbpf-dev \
+            pkg-config bison flex
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: bzImage-${{ matrix.variant }}
+          path: bzImage
+
+      - name: Build iproute2 (ip, rdma)
+        run: |
+          git clone --depth 1 https://git.kernel.org/pub/scm/network/iproute2/iproute2.git iproute2
+          cd iproute2
+          ./configure --prefix=/usr
+          make -j"$(nproc)" ip/ip rdma/rdma
+          ls -l ip/ip rdma/rdma
+
+      - name: Build initramfs
+        run: |
+          set -eux
+          ROOT="$PWD/rootfs"
+          rm -rf "$ROOT"
+          mkdir -p "$ROOT"/{bin,sbin,proc,sys,dev,tmp,lib,lib64}
+          cp /bin/busybox "$ROOT/bin/busybox"
+          chmod +x "$ROOT/bin/busybox"
+          cp iproute2/ip/ip "$ROOT/bin/ip"
+          cp iproute2/rdma/rdma "$ROOT/sbin/rdma"
+          gcc -static -O2 -o "$ROOT/bin/rds-server" rds-test/rds-server.c
+          gcc -static -O2 -o "$ROOT/bin/rds-client" rds-test/rds-client.c
+          cp rds-test/init "$ROOT/init"
+          chmod +x "$ROOT/init"
+          # library dependencies of the dynamically linked iproute2 tools
+          for bin in "$ROOT/bin/ip" "$ROOT/sbin/rdma"; do
+            ldd "$bin" | awk '/=> \// { print $3 }' | while read -r lib; do
+              cp -L "$lib" "$ROOT/lib/"
+            done
+          done
+          ldd "$ROOT/sbin/rdma" || true
+          ( cd "$ROOT" && find . | cpio -o -H newc ) | gzip -9 > "$PWD/initramfs.cpio.gz"
+          ls -l initramfs.cpio.gz
+
+      - name: Boot server VM and client VM
+        run: |
+          set -eux
+          QEMU=qemu-system-x86_64
+          COMMON="-m 2048 -smp 2 -kernel bzImage/bzImage -initrd initramfs.cpio.gz \
+                  -nographic -no-reboot -serial mon:stdio"
+
+          $QEMU $COMMON \
+            -append "console=ttyS0 rds.ip=10.0.0.2" \
+            -netdev socket,id=n0,listen=127.0.0.1:2345 \
+            -device virtio-net-pci,netdev=n0 \
+            > server.log 2>&1 &
+          SERVER=$!
+
+          sleep 20
+          timeout 300 $QEMU $COMMON \
+            -append "console=ttyS0 rds.ip=10.0.0.1 rds.peer=10.0.0.2 rds.probe=192.168.9.1" \
+            -netdev socket,id=n0,connect=127.0.0.1:2345 \
+            -device virtio-net-pci,netdev=n0 \
+            > client.log 2>&1 || true
+
+          wait $SERVER || true
+          echo "=== server.log ==="
+          cat server.log
+          echo "=== client.log ==="
+          cat client.log
+
+      - name: Check lockdep result
+        run: |
+          set -eu
+          echo "### ${{ matrix.variant }}"
+          if grep -q "possible circular locking dependency" client.log server.log; then
+            echo "LOCKDEP_SPLAT=yes"
+            grep -n -A 40 "possible circular locking dependency" client.log server.log | head -120
+          else
+            echo "LOCKDEP_SPLAT=no"
+          fi
+          echo "--- RDS messages ---"
+          grep -iE "rds|rxe|lockdep" client.log server.log | head -80 || true
+
+      - name: Publish logs
+        if: always()
+        run: |
+          mkdir -p publish
+          cp client.log server.log publish/ 2>/dev/null || true
+          cd publish
+          git init -q
+          git checkout -q -b "ci-logs-rds-${{ matrix.variant }}"
+          git -c user.name=ci -c user.email=ci@example.com add -A
+          git -c user.name=ci -c user.email=ci@example.com commit -q -m "rds lockdep logs (${{ matrix.variant }})"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" "ci-logs-rds-${{ matrix.variant }}"
