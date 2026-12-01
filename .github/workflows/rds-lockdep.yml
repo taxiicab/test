@@ -16,6 +16,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   kernel:
     runs-on: ubuntu-latest
@@ -31,8 +34,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential flex bison bc libelf-dev \
-            libssl-dev libmnl-dev libcap-dev libbpf-dev pkg-config \
-            qemu-system-x86 busybox-static cpio
+            libssl-dev libmnl-dev libcap-dev libbpf-dev pkg-config
 
       - name: Clone mainline
         run: |
@@ -90,6 +92,7 @@ jobs:
           sudo apt-get install -y qemu-system-x86 busybox-static cpio \
             build-essential libmnl-dev libcap-dev libelf-dev libbpf-dev \
             pkg-config bison flex
+          mkdir -p diag
 
       - uses: actions/download-artifact@v4
         with:
@@ -97,14 +100,17 @@ jobs:
           path: bzImage
 
       - name: Build iproute2 (ip, rdma)
+        continue-on-error: true
         run: |
-          git clone --depth 1 https://git.kernel.org/pub/scm/network/iproute2/iproute2.git iproute2
+          set -x
+          git clone --depth 1 https://git.kernel.org/pub/scm/network/iproute2/iproute2.git iproute2 2>&1 | tee diag/iproute2-clone.log
           cd iproute2
-          ./configure --prefix=/usr
-          make -j"$(nproc)" ip/ip rdma/rdma
+          ./configure --prefix=/usr 2>&1 | tee ../diag/iproute2-configure.log
+          make -j"$(nproc)" ip/ip rdma/rdma 2>&1 | tee ../diag/iproute2-build.log
           ls -l ip/ip rdma/rdma
 
       - name: Build initramfs
+        continue-on-error: true
         run: |
           set -eux
           ROOT="$PWD/rootfs"
@@ -118,7 +124,6 @@ jobs:
           gcc -static -O2 -o "$ROOT/bin/rds-client" rds-test/rds-client.c
           cp rds-test/init "$ROOT/init"
           chmod +x "$ROOT/init"
-          # library dependencies of the dynamically linked iproute2 tools
           for bin in "$ROOT/bin/ip" "$ROOT/sbin/rdma"; do
             ldd "$bin" | awk '/=> \// { print $3 }' | while read -r lib; do
               cp -L "$lib" "$ROOT/lib/"
@@ -129,6 +134,7 @@ jobs:
           ls -l initramfs.cpio.gz
 
       - name: Boot server VM and client VM
+        continue-on-error: true
         run: |
           set -eux
           QEMU=qemu-system-x86_64
@@ -143,39 +149,43 @@ jobs:
           SERVER=$!
 
           sleep 20
-          timeout 300 $QEMU $COMMON \
+          timeout 240 $QEMU $COMMON \
             -append "console=ttyS0 rds.ip=10.0.0.1 rds.peer=10.0.0.2 rds.probe=192.168.9.1" \
             -netdev socket,id=n0,connect=127.0.0.1:2345 \
             -device virtio-net-pci,netdev=n0 \
             > client.log 2>&1 || true
 
           wait $SERVER || true
-          echo "=== server.log ==="
-          cat server.log
-          echo "=== client.log ==="
-          cat client.log
 
       - name: Check lockdep result
+        continue-on-error: true
         run: |
           set -eu
           echo "### ${{ matrix.variant }}"
-          if grep -q "possible circular locking dependency" client.log server.log; then
-            echo "LOCKDEP_SPLAT=yes"
-            grep -n -A 40 "possible circular locking dependency" client.log server.log | head -120
-          else
-            echo "LOCKDEP_SPLAT=no"
-          fi
-          echo "--- RDS messages ---"
-          grep -iE "rds|rxe|lockdep" client.log server.log | head -80 || true
+          for f in client.log server.log; do
+            [ -f "$f" ] || { echo "missing $f"; continue; }
+            if grep -q "possible circular locking dependency" "$f"; then
+              echo "LOCKDEP_SPLAT=yes in $f"
+              grep -n -B 2 -A 45 "possible circular locking dependency" "$f" | head -120
+            else
+              echo "LOCKDEP_SPLAT=no in $f"
+            fi
+            echo "--- rds/rxe/lockdep lines in $f ---"
+            grep -inE "rds|rxe|lockdep|circular" "$f" | head -60 || true
+          done
 
       - name: Publish logs
         if: always()
         run: |
+          set -x
           mkdir -p publish
-          cp client.log server.log publish/ 2>/dev/null || true
+          cp -v client.log server.log initramfs.cpio.gz publish/ 2>/dev/null || true
+          cp -rv diag publish/ 2>/dev/null || true
+          if [ -f client.log ]; then cp client.log publish/; fi
+          if [ -f server.log ]; then cp server.log publish/; fi
           cd publish
           git init -q
           git checkout -q -b "ci-logs-rds-${{ matrix.variant }}"
           git -c user.name=ci -c user.email=ci@example.com add -A
-          git -c user.name=ci -c user.email=ci@example.com commit -q -m "rds lockdep logs (${{ matrix.variant }})"
+          git -c user.name=ci -c user.email=ci@example.com commit -q -m "rds lockdep logs (${{ matrix.variant }})" || true
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" "ci-logs-rds-${{ matrix.variant }}"
