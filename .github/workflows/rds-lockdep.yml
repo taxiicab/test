@@ -106,7 +106,7 @@ jobs:
           git clone --depth 1 https://git.kernel.org/pub/scm/network/iproute2/iproute2.git iproute2 2>&1 | tee diag/iproute2-clone.log
           cd iproute2
           ./configure --prefix=/usr 2>&1 | tee ../diag/iproute2-configure.log
-          make -j"$(nproc)" ip/ip rdma/rdma 2>&1 | tee ../diag/iproute2-build.log
+          make -j"$(nproc)" 2>&1 | tee ../diag/iproute2-build.log
           ls -l ip/ip rdma/rdma
 
       - name: Build initramfs
@@ -137,6 +137,8 @@ jobs:
         continue-on-error: true
         run: |
           set -eux
+          test -f initramfs.cpio.gz
+          test -f bzImage/bzImage
           QEMU=qemu-system-x86_64
           COMMON="-m 2048 -smp 2 -kernel bzImage/bzImage -initrd initramfs.cpio.gz \
                   -nographic -no-reboot -serial mon:stdio"
