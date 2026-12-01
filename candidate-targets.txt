@@ -1,1 +1,3 @@
-drivers/input/touchscreen/ili210x.o
+net/rds/transport.o
+net/rds/ib.o
+net/rds/connection.o

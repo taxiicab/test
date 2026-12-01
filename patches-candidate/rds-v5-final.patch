@@ -1,0 +1,94 @@
+From a0adca8274089645c795f61d13c299bd44a5c85c Mon Sep 17 00:00:00 2001
+From: Aibing Chen <chenaibing@cmss.chinamobile.com>
+Date: Tue, 1 Dec 2026 09:27:56 +0800
+Subject: [PATCH net v5] net/rds: drop rds_trans_sem around laddr_check()
+
+rds_trans_get_preferred() calls ->laddr_check() while holding
+rds_trans_sem for reading.  The IB transport's laddr_check() creates a
+temporary rdma_cm id and destroys it again, and rdma_destroy_id() takes
+rdma_cm's handler_mutex.  The CM callback path takes handler_mutex before
+entering RDS through rds_conn_create(), which ends up in
+rds_trans_get_preferred() and takes rds_trans_sem, so lockdep reports a
+circular locking dependency between the semaphore and the handler mutex
+class.
+
+All handler_mutex instances share one lock class and the probe id's mutex
+is private to it, so this is a lock class conflict rather than a single
+deadlock, but rds_trans_sem should not be held across a call that reaches
+into another subsystem's locking.
+
+Take the module reference for the candidate transport while holding
+rds_trans_sem, drop the semaphore, and only then call ->laddr_check().
+The module reference keeps the transport and its callback alive, and
+rds_trans_sem is no longer held when handler_mutex is taken.  A transport
+that fails its check is put and the scan continues.
+
+Reported-by: syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=ccdb5058c3df2d94811c
+Suggested-by: Allison Henderson <achender@kernel.org>
+Link: https://lore.kernel.org/all/d83709308a038467b3a4849d814978b84328d2bc.camel@kernel.org/
+Fixes: ec16227e1414 ("RDS/IB: Infiniband transport")
+Cc: stable@vger.kernel.org
+Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
+---
+v5:
+- implement the ordering fix in rds_trans_get_preferred() requested in
+  the review: take the module reference for the candidate transport
+  under rds_trans_sem, drop the semaphore, and call ->laddr_check()
+  without it.  The IB transport then destroys its probe cm_id
+  synchronously, outside rds_trans_sem, and handler_mutex is no longer
+  taken while the semaphore is held.
+- drop the net/rds/ib.c workqueue, the global cap on pending probe
+  destroys and the rds_wq flush.  This also removes the -EAGAIN return
+  that made rds_trans_get_preferred() fall back to the TCP transport,
+  and the build error of the previous version.
+- describe the report as a lock class conflict rather than a deadlock.
+---
+ net/rds/transport.c | 24 +++++++++++++++++-------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
+
+diff --git a/net/rds/transport.c b/net/rds/transport.c
+index f8001ec80..904b9351e 100644
+--- a/net/rds/transport.c
++++ b/net/rds/transport.c
+@@ -86,7 +86,6 @@ struct rds_transport *rds_trans_get_preferred(struct net *net,
+ 					      const struct in6_addr *addr,
+ 					      __u32 scope_id)
+ {
+-	struct rds_transport *ret = NULL;
+ 	struct rds_transport *trans;
+ 	unsigned int i;
+ 
+@@ -101,15 +100,26 @@ struct rds_transport *rds_trans_get_preferred(struct net *net,
+ 	for (i = 0; i < RDS_TRANS_COUNT; i++) {
+ 		trans = transports[i];
+ 
+-		if (trans && (trans->laddr_check(net, addr, scope_id) == 0) &&
+-		    (!trans->t_owner || try_module_get(trans->t_owner))) {
+-			ret = trans;
+-			break;
+-		}
++		if (!trans ||
++		    (trans->t_owner && !try_module_get(trans->t_owner)))
++			continue;
++
++		/*
++		 * ->laddr_check() may create and destroy an rdma_cm id, which
++		 * takes rdma_cm's handler_mutex.  Don't hold rds_trans_sem
++		 * across it: the module reference keeps trans alive.
++		 */
++		up_read(&rds_trans_sem);
++
++		if (trans->laddr_check(net, addr, scope_id) == 0)
++			return trans;
++
++		rds_trans_put(trans);
++		down_read(&rds_trans_sem);
+ 	}
+ 	up_read(&rds_trans_sem);
+ 
+-	return ret;
++	return NULL;
+ }
+ 
+ struct rds_transport *rds_trans_get(int t_type)
