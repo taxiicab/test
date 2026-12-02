@@ -1,2 +1,2 @@
-# probe: xen-netback queue name W=1
-drivers/net/xen-netback/xenbus.o
+# probe: prestera fw version W=1
+drivers/net/ethernet/marvell/prestera/prestera_devlink.o
