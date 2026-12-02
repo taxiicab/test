@@ -1,6 +1,1 @@
-# probe: keyboard scnprintf W=1 before fix
-drivers/input/keyboard/lkkbd.o
-drivers/input/keyboard/newtonkbd.o
-drivers/input/keyboard/stowaway.o
-drivers/input/keyboard/sunkbd.o
-drivers/input/keyboard/xtkbd.o
+# none
