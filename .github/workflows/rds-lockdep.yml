@@ -43,11 +43,15 @@ jobs:
           cd linux
           git rev-parse HEAD
 
-      - name: Apply RDS patch
+      - name: Apply RDS patches
         if: matrix.variant == 'patched'
         run: |
           cd linux
-          git apply -v "$GITHUB_WORKSPACE/patches-candidate/rds-v5-final.patch"
+          shopt -s nullglob
+          for p in "$GITHUB_WORKSPACE"/patches-candidate/rds-v6-*.patch; do
+            echo "applying $p"
+            git apply -v "$p"
+          done
 
       - name: Configure kernel
         run: |
