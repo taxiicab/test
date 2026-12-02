@@ -1,1 +1,1 @@
-# none
+drivers/net/ethernet/marvell/prestera/prestera_devlink.o
