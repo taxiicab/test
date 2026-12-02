@@ -128,12 +128,17 @@ jobs:
           gcc -static -O2 -o "$ROOT/bin/rds-client" rds-test/rds-client.c
           cp rds-test/init "$ROOT/init"
           chmod +x "$ROOT/init"
+          # dynamic loader and libraries for the dynamically linked iproute2 tools
+          cp -L /lib64/ld-linux-x86-64.so.2 "$ROOT/lib64/" 2>/dev/null || \
+            cp -L /lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 "$ROOT/lib64/"
           for bin in "$ROOT/bin/ip" "$ROOT/sbin/rdma"; do
             ldd "$bin" | awk '/=> \// { print $3 }' | while read -r lib; do
               cp -L "$lib" "$ROOT/lib/"
             done
           done
-          ldd "$ROOT/sbin/rdma" || true
+          ls -l "$ROOT/lib64" "$ROOT/lib" | head -20
+          "$ROOT/bin/ip" -V || true
+          "$ROOT/sbin/rdma" -V || true
           ( cd "$ROOT" && find . | cpio -o -H newc ) | gzip -9 > "$PWD/initramfs.cpio.gz"
           ls -l initramfs.cpio.gz
 

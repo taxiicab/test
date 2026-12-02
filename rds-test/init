@@ -3,7 +3,6 @@
 #
 # Kernel command line supplies:
 #   rds.ip=<local address>   address of the ib-capable netdev
-#   rds.mode=self            run both endpoints in this VM (self connect)
 #   rds.probe=<probe addr>   address that is not on an RDMA device
 #
 # Self connect is required: lockdep only sees a cycle when the active
@@ -25,27 +24,37 @@ cat /proc/cmdline
 
 LOCAL=
 PROBE=
-MODE=
 for arg in $(cat /proc/cmdline); do
 	case "$arg" in
 	rds.ip=*)    LOCAL=${arg#rds.ip=} ;;
 	rds.probe=*) PROBE=${arg#rds.probe=} ;;
-	rds.mode=*)  MODE=${arg#rds.mode=} ;;
 	esac
 done
 [ -n "$LOCAL" ] || LOCAL=10.0.0.1
 [ -n "$PROBE" ] || PROBE=192.168.9.1
 
-for i in $(seq 1 20); do
+for i in $(seq 1 30); do
 	[ -e /sys/class/net/eth0 ] && break
 	sleep 0.2
 done
 ip link set eth0 up
 ip addr add "$LOCAL/24" dev eth0
+sleep 1
 echo "eth0: $(ip -4 addr show dev eth0 | tr '\n' ' ')"
 
-rdma link add rxe0 type rxe netdev eth0 || echo "rdma link add failed"
+echo "=== create rxe0 ==="
+if ! command -v rdma >/dev/null 2>&1; then
+	echo "FATAL: rdma tool missing"
+else
+	rdma link add rxe0 type rxe netdev eth0 || echo "rdma link add failed"
+fi
 sleep 1
+echo "ib_devices: $(ls /sys/class/infiniband/ 2>/dev/null)"
+if [ ! -d /sys/class/infiniband/rxe0 ]; then
+	echo "FATAL: rxe0 was not created, the test would not exercise the IB path"
+else
+	echo "rxe0 present"
+fi
 rdma link show || true
 
 ip addr add 192.168.9.1/32 dev lo || true
@@ -55,12 +64,16 @@ rds-server "$LOCAL" &
 SERVER=$!
 sleep 3
 rds-client "$LOCAL" "$LOCAL" "$PROBE"
+RC=$?
 wait $SERVER
+
+echo "=== ib/cm/rds dmesg ==="
+dmesg | grep -iE "rds|rdma|rxe|ib_|iw_|cma|handler_mutex|circular" | tail -n 200
 
 sync
 sleep 1
 echo "=== rds-test dmesg (lockdep/locking) ==="
-dmesg | grep -iE "circular locking|lockdep|WARNING|rds|RDMA|rxe|handler_mutex|rds_trans_sem" | tail -n 300
+dmesg | grep -iE "circular locking|lockdep|WARNING" | tail -n 100
 sync
-echo "=== rds-test finished ==="
+echo "=== rds-test finished rc=$RC ==="
 poweroff -f
