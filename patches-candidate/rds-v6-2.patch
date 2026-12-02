@@ -1,6 +1,6 @@
-From b316bf8dfa8ff9b9293d12fb8cdf21f5458df95f Mon Sep 17 00:00:00 2001
+From 1b0edc2b0228cbb461496626e38247052917e8bf Mon Sep 17 00:00:00 2001
 From: Aibing Chen <chenaibing@cmss.chinamobile.com>
-Date: Wed, 2 Dec 2026 09:21:55 +0800
+Date: Wed, 2 Dec 2026 09:58:15 +0800
 Subject: [PATCH net v6 2/2] net/rds: defer the probe cm_id destroy to rds_wq
 
 rds_ib_laddr_check() is called from rds_trans_get_preferred(), which runs
@@ -20,28 +20,30 @@ different instance of the same lock class, so lockdep reports a
 recursive locking dependency as soon as a connection is established.
 
 Destroy the probe id from rds_wq instead.  The work item is allocated
-before rdma_create_id(), so an allocation failure fails the address
-check instead of falling back to the synchronous destroy, and the number
-of pending destroys is bounded; above the bound the check fails with
--ENOMEM rather than returning a value that would make
-rds_trans_get_preferred() fall back to another transport.
+before rdma_create_id(), so an allocation failure fails the address check
+instead of falling back to the synchronous destroy, and the number of
+pending destroys is bounded by RDS_IB_MAX_PROBE_PENDING (64); above the
+bound the check fails with -ENOMEM rather than returning a value that
+would make rds_trans_get_preferred() fall back to another transport.
 
 rds_ib_exit() flushes rds_wq after unregistering the transport, so a
 queued destroy cannot run after the module text is gone.
 
+Fixes: ec16227e1414 ("RDS/IB: Infiniband transport")
+Cc: stable@vger.kernel.org
 Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
 ---
  net/rds/ib.c | 52 ++++++++++++++++++++++++++++++++++++++++++++++++++--
  1 file changed, 50 insertions(+), 2 deletions(-)
 
 diff --git a/net/rds/ib.c b/net/rds/ib.c
-index 4ea9838d0..7ca7e7eed 100644
+index 4ea9838d0..624374ecf 100644
 --- a/net/rds/ib.c
 +++ b/net/rds/ib.c
-@@ -401,11 +401,37 @@ static void rds6_ib_ic_info(struct socket *sock, unsigned int len,
-  * allowed to influence which paths have priority.  We could call userspace
-  * asserting this policy "routing".
-  */
+@@ -391,6 +391,31 @@ static void rds6_ib_ic_info(struct socket *sock, unsigned int len,
+ }
+ #endif
+ 
 +/*
 + * The probe cm_id must not be destroyed from the caller's context:
 + * rds_ib_laddr_check() runs it while rdma_cm's handler_mutex is held
@@ -67,8 +69,10 @@ index 4ea9838d0..7ca7e7eed 100644
 +	atomic_dec(&rds_ib_probe_pending);
 +}
 +
- static int rds_ib_laddr_check_cm(struct net *net, const struct in6_addr *addr,
- 				 __u32 scope_id)
+ /*
+  * Early RDS/IB was built to only bind to an address if there is an IPoIB
+  * device with that address set.
+@@ -406,6 +431,7 @@ static int rds_ib_laddr_check_cm(struct net *net, const struct in6_addr *addr,
  {
  	int ret;
  	struct rdma_cm_id *cm_id;

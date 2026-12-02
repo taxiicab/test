@@ -1,6 +1,6 @@
-From a0adca8274089645c795f61d13c299bd44a5c85c Mon Sep 17 00:00:00 2001
+From a5416fb9a5703ffdc48978495c9e4cf0a61a9ed6 Mon Sep 17 00:00:00 2001
 From: Aibing Chen <chenaibing@cmss.chinamobile.com>
-Date: Tue, 1 Dec 2026 09:27:56 +0800
+Date: Wed, 2 Dec 2026 09:58:15 +0800
 Subject: [PATCH net v6 1/2] net/rds: drop rds_trans_sem around laddr_check()
 
 rds_trans_get_preferred() calls ->laddr_check() while holding
@@ -30,19 +30,6 @@ Link: https://lore.kernel.org/all/d83709308a038467b3a4849d814978b84328d2bc.camel
 Fixes: ec16227e1414 ("RDS/IB: Infiniband transport")
 Cc: stable@vger.kernel.org
 Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
----
-v5:
-- implement the ordering fix in rds_trans_get_preferred() requested in
-  the review: take the module reference for the candidate transport
-  under rds_trans_sem, drop the semaphore, and call ->laddr_check()
-  without it.  The IB transport then destroys its probe cm_id
-  synchronously, outside rds_trans_sem, and handler_mutex is no longer
-  taken while the semaphore is held.
-- drop the net/rds/ib.c workqueue, the global cap on pending probe
-  destroys and the rds_wq flush.  This also removes the -EAGAIN return
-  that made rds_trans_get_preferred() fall back to the TCP transport,
-  and the build error of the previous version.
-- describe the report as a lock class conflict rather than a deadlock.
 ---
  net/rds/transport.c | 24 +++++++++++++++++-------
  1 file changed, 17 insertions(+), 7 deletions(-)
