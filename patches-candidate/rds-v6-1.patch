@@ -1,7 +1,7 @@
 From a0adca8274089645c795f61d13c299bd44a5c85c Mon Sep 17 00:00:00 2001
 From: Aibing Chen <chenaibing@cmss.chinamobile.com>
 Date: Tue, 1 Dec 2026 09:27:56 +0800
-Subject: [PATCH net v5] net/rds: drop rds_trans_sem around laddr_check()
+Subject: [PATCH net v6 1/2] net/rds: drop rds_trans_sem around laddr_check()
 
 rds_trans_get_preferred() calls ->laddr_check() while holding
 rds_trans_sem for reading.  The IB transport's laddr_check() creates a
