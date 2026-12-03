@@ -1,1 +1,4 @@
-# none
+net/rds/transport.o
+net/rds/ib.o
+net/rds/connection.o
+net/rds/rdma_transport.o

@@ -48,7 +48,7 @@ jobs:
         run: |
           cd linux
           shopt -s nullglob
-          for p in "$GITHUB_WORKSPACE"/patches-candidate/rds-v6-*.patch; do
+          for p in "$GITHUB_WORKSPACE"/patches-candidate/rds-v7-*.patch; do
             echo "applying $p"
             git apply -v "$p"
           done
