@@ -46,12 +46,20 @@ jobs:
       - name: Apply RDS patches
         if: matrix.variant == 'patched'
         run: |
+          set -eux
           cd linux
           shopt -s nullglob
-          for p in "$GITHUB_WORKSPACE"/patches-candidate/rds-v8*.patch; do
+          patches=("$GITHUB_WORKSPACE"/patches-candidate/rds-v8*.patch)
+          echo "found ${#patches[@]} patch(es)"
+          test "${#patches[@]}" -gt 0
+          for p in "${patches[@]}"; do
             echo "applying $p"
             git apply -v "$p"
           done
+          echo "--- git diff --stat after apply ---"
+          git diff --stat
+          test -n "$(git diff --name-only)"
+          grep -q rds_conn_addr_is_local net/rds/connection.c
 
       - name: Configure kernel
         run: |
@@ -74,10 +82,19 @@ jobs:
           make -j"$(nproc)" bzImage
 
       - name: Save bzImage
-        uses: actions/upload-artifact@v4
+        run: |
+          set -eux
+          mkdir -p out
+          cp linux/arch/x86/boot/bzImage out/
+          git -C linux diff --stat > out/patched.diffstat || true
+          if [ ! -s out/patched.diffstat ]; then
+            echo "base: no patches applied" > out/patched.diffstat
+          fi
+          cat out/patched.diffstat
+      - uses: actions/upload-artifact@v4
         with:
           name: bzImage-${{ matrix.variant }}
-          path: linux/arch/x86/boot/bzImage
+          path: out/
           if-no-files-found: error
 
   run:
@@ -152,6 +169,8 @@ jobs:
           set -eux
           test -f initramfs.cpio.gz
           test -f bzImage/bzImage
+          test -s bzImage/patched.diffstat
+          cat bzImage/patched.diffstat
           timeout 180 qemu-system-x86_64 \
             -m 2048 -smp 2 -kernel bzImage/bzImage -initrd initramfs.cpio.gz \
             -nographic -no-reboot -cpu max -M q35 \
