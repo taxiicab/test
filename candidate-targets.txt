@@ -1,4 +1,3 @@
-net/rds/transport.o
-net/rds/ib.o
-net/rds/connection.o
-net/rds/rdma_transport.o
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.o
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.o
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.o
