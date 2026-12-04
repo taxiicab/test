@@ -1,0 +1,184 @@
+=== make plain drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.o
+  DESCEND objtool
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.o
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c: In function ‘setup_sge_queues’:
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c:1074:48: error: ‘%d’ directive output may be truncated writing between 1 and 11 bytes into a region of size between 8 and 23 [-Werror=format-truncation=]
+ 1074 |                                          "%s-Rx%d", dev->name, j);
+      |                                                ^~
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c:1074:42: note: directive argument in the range [-2147483641, 254]
+ 1074 |                                          "%s-Rx%d", dev->name, j);
+      |                                          ^~~~~~~~~
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c:1072:33: note: ‘snprintf’ output between 5 and 30 bytes into a destination of size 26
+ 1072 |                                 snprintf(adap->msix_info[msix].desc,
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1073 |                                          sizeof(adap->msix_info[msix].desc),
+      |                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1074 |                                          "%s-Rx%d", dev->name, j);
+      |                                          ~~~~~~~~~~~~~~~~~~~~~~~~
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c: In function ‘cxgb4_port_mirror_alloc_queues’:
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c:1356:47: error: ‘%d’ directive output may be truncated writing between 1 and 5 bytes into a region of size between 1 and 16 [-Werror=format-truncation=]
+ 1356 |                                  "%s-mirrorrxq%d", dev->name, i);
+      |                                               ^~
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c:1356:34: note: directive argument in the range [0, 65534]
+ 1356 |                                  "%s-mirrorrxq%d", dev->name, i);
+      |                                  ^~~~~~~~~~~~~~~~
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c:1354:25: note: ‘snprintf’ output between 12 and 31 bytes into a destination of size 26
+ 1354 |                         snprintf(mirror_rxq->msix->desc,
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1355 |                                  sizeof(mirror_rxq->msix->desc),
+      |                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1356 |                                  "%s-mirrorrxq%d", dev->name, i);
+      |                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make[7]: *** [scripts/Makefile.build:290: drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.o] Error 1
+make[6]: *** [scripts/Makefile.build:572: drivers/net/ethernet/chelsio/cxgb4] Error 2
+make[5]: *** [scripts/Makefile.build:572: drivers/net/ethernet/chelsio] Error 2
+make[4]: *** [scripts/Makefile.build:572: drivers/net/ethernet] Error 2
+make[3]: *** [scripts/Makefile.build:572: drivers/net] Error 2
+make[2]: *** [scripts/Makefile.build:572: drivers] Error 2
+make[1]: *** [/home/runner/work/_temp/linux/Makefile:2244: .] Error 2
+make: *** [Makefile:248: __sub-make] Error 2
+FAIL [W=1] drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.o
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c: In function ‘get_drvinfo’:
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c:209:52: error: ‘%u’ directive output may be truncated writing between 1 and 3 bytes into a region of size between 0 and 14 [-Werror=format-truncation=]
+  209 |                          "%u.%u.%u.%u, TP %u.%u.%u.%u",
+      |                                                    ^~
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c:209:26: note: directive argument in the range [0, 255]
+  209 |                          "%u.%u.%u.%u, TP %u.%u.%u.%u",
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c:208:17: note: ‘snprintf’ output between 20 and 36 bytes into a destination of size 32
+  208 |                 snprintf(info->fw_version, sizeof(info->fw_version),
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  209 |                          "%u.%u.%u.%u, TP %u.%u.%u.%u",
+      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  210 |                          FW_HDR_FW_VER_MAJOR_G(adapter->params.fw_vers),
+      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  211 |                          FW_HDR_FW_VER_MINOR_G(adapter->params.fw_vers),
+      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  212 |                          FW_HDR_FW_VER_MICRO_G(adapter->params.fw_vers),
+      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  213 |                          FW_HDR_FW_VER_BUILD_G(adapter->params.fw_vers),
+      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  214 |                          FW_HDR_FW_VER_MAJOR_G(adapter->params.tp_vers),
+      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  215 |                          FW_HDR_FW_VER_MINOR_G(adapter->params.tp_vers),
+      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  216 |                          FW_HDR_FW_VER_MICRO_G(adapter->params.tp_vers),
+      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  217 |                          FW_HDR_FW_VER_BUILD_G(adapter->params.tp_vers));
+      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make[7]: *** [scripts/Makefile.build:290: drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.o] Error 1
+make[6]: *** [scripts/Makefile.build:572: drivers/net/ethernet/chelsio/cxgb4] Error 2
+make[5]: *** [scripts/Makefile.build:572: drivers/net/ethernet/chelsio] Error 2
+make[4]: *** [scripts/Makefile.build:572: drivers/net/ethernet] Error 2
+make[3]: *** [scripts/Makefile.build:572: drivers/net] Error 2
+make[2]: *** [scripts/Makefile.build:572: drivers] Error 2
+make[1]: *** [/home/runner/work/_temp/linux/Makefile:2244: .] Error 2
+make: *** [Makefile:248: __sub-make] Error 2
+FAIL [W=1] drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.o
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.c: In function ‘alloc_uld_rxqs’:
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.c:141:38: error: ‘%s’ directive output may be truncated writing up to 15 bytes into a region of size between 10 and 25 [-Werror=format-truncation=]
+  141 |                                  "%s-%s%d",
+      |                                      ^~
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.c:141:34: note: directive argument in the range [0, 131069]
+  141 |                                  "%s-%s%d",
+      |                                  ^~~~~~~~~
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.c:139:25: note: ‘snprintf’ output between 3 and 38 bytes into a destination of size 26
+  139 |                         snprintf(adap->msix_info[msi_idx].desc,
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  140 |                                  sizeof(adap->msix_info[msi_idx].desc),
+      |                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  141 |                                  "%s-%s%d",
+      |                                  ~~~~~~~~~~
+  142 |                                  adap->port[0]->name, rxq_info->name, i);
+      |                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make[7]: *** [scripts/Makefile.build:290: drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.o] Error 1
+make[6]: *** [scripts/Makefile.build:572: drivers/net/ethernet/chelsio/cxgb4] Error 2
+make[5]: *** [scripts/Makefile.build:572: drivers/net/ethernet/chelsio] Error 2
+make[4]: *** [scripts/Makefile.build:572: drivers/net/ethernet] Error 2
+make[3]: *** [scripts/Makefile.build:572: drivers/net] Error 2
+make[2]: *** [scripts/Makefile.build:572: drivers] Error 2
+make[1]: *** [/home/runner/work/_temp/linux/Makefile:2244: .] Error 2
+make: *** [Makefile:248: __sub-make] Error 2
+FAIL [W=1] drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.o
+RESULT=1
