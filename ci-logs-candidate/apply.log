@@ -1,0 +1,4 @@
+=== rds-v8.patch
+Checking patch net/rds/connection.c...
+Applied patch net/rds/connection.c cleanly.
+OK   rds-v8.patch
