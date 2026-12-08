@@ -1,0 +1,126 @@
+From 177925f16abea45e7656c14f00ed4597ffe460ee Mon Sep 17 00:00:00 2001
+From: Aibing Chen <chenaibing@cmss.chinamobile.com>
+Date: Tue, 8 Dec 2026 11:38:07 +0800
+Subject: [PATCH net v9] net/rds: check the loopback address directly
+
+__rds_conn_create() decides whether a connection is loopback by calling
+rds_trans_get_preferred() with the destination address.  That runs from
+the rdma_cm handler path, where cma_ib_req_handler() already holds
+handler_mutex, so the check ends up locking the probe id's own
+handler_mutex, a different instance of the lock class that is already
+held, or takes rds_trans_sem under handler_mutex.  Lockdep reports these
+as recursive and circular locking, but neither is a real deadlock since
+the probe id is private.
+
+All the decision needs is whether the destination is a local address, so
+check that directly instead of probing every transport: compare against
+the loopback network for IPv4-mapped addresses, inet_addr_type() for
+IPv4 and ipv6_chk_addr() for IPv6.
+
+This is the same answer rds_tcp_laddr_check() gives, without taking any
+transport lock in the rdma_cm handler context.
+
+Reported-by: syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=ccdb5058c3df2d94811c
+Suggested-by: Allison Henderson <achender@kernel.org>
+Link: https://lore.kernel.org/all/6f68f3e15dcbe159ccb4503f27329de05c125047.camel@kernel.org/
+Fixes: ec16227e1414 ("RDS/IB: Infiniband transport")
+Cc: stable@vger.kernel.org
+Reviewed-by: Allison Henderson <achender@kernel.org>
+Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
+---
+v9:
+- describe the handler mutex accurately (the probe id has its own
+  instance of the same lock class; neither report is a real deadlock).
+- update the helper comment and the loopback check comment.
+- move the helper above the comment that documents __rds_conn_create().
+- use ipv4_is_loopback() instead of casting the address.
+---
+Note for stable: this uses ipv6_chk_addr(), so stable trees where IPv6
+can be built as a module need "depends on IPV6 || !IPV6" on CONFIG_RDS.
+---
+ net/rds/connection.c | 49 +++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 42 insertions(+), 7 deletions(-)
+
+diff --git a/net/rds/connection.c b/net/rds/connection.c
+index c752a8623..8ecd22cb7 100644
+--- a/net/rds/connection.c
++++ b/net/rds/connection.c
+@@ -35,6 +35,7 @@
+ #include <linux/slab.h>
+ #include <linux/export.h>
+ #include <net/ipv6.h>
++#include <net/route.h>
+ #include <net/inet6_hashtables.h>
+ #include <net/addrconf.h>
+ 
+@@ -161,6 +162,43 @@ static void __rds_conn_path_init(struct rds_connection *conn,
+ 	cp->cp_flags = 0;
+ }
+ 
++/*
++ * Check whether addr is a local address without going through the
++ * transports: this runs from the rdma_cm handler path, where asking a
++ * transport's ->laddr_check() would take the probe id's own
++ * handler_mutex, a different instance of the lock class that is
++ * already held, or take rds_trans_sem under it.
++ */
++static bool rds_conn_addr_is_local(struct net *net,
++				   const struct in6_addr *addr, int dev_if)
++{
++	bool ret = false;
++
++	if (ipv6_addr_v4mapped(addr)) {
++		if (ipv4_is_loopback(addr->s6_addr32[3]))
++			return true;
++		return inet_addr_type(net, addr->s6_addr32[3]) == RTN_LOCAL;
++	}
++
++	if (ipv6_addr_loopback(addr))
++		return true;
++
++#if IS_ENABLED(CONFIG_IPV6)
++	if (ipv6_mod_enabled()) {
++		struct net_device *dev = NULL;
++
++		rcu_read_lock();
++		if (dev_if)
++			dev = dev_get_by_index_rcu(net, dev_if);
++		if (!dev_if || dev)
++			ret = ipv6_chk_addr(net, addr, dev, 0);
++		rcu_read_unlock();
++	}
++#endif
++
++	return ret;
++}
++
+ /*
+  * There is only every one 'conn' for a given pair of addresses in the
+  * system at a time.  They contain messages to be retransmitted and so
+@@ -179,7 +217,6 @@ static struct rds_connection *__rds_conn_create(struct net *net,
+ {
+ 	struct rds_connection *conn, *parent = NULL;
+ 	struct hlist_head *head = rds_conn_bucket(laddr, faddr);
+-	struct rds_transport *loop_trans;
+ 	struct rds_conn_path *free_cp = NULL;
+ 	unsigned long flags;
+ 	int ret, i;
+@@ -245,13 +282,11 @@ static struct rds_connection *__rds_conn_create(struct net *net,
+ 	}
+ 
+ 	/*
+-	 * This is where a connection becomes loopback.  If *any* RDS sockets
+-	 * can bind to the destination address then we'd rather the messages
+-	 * flow through loopback rather than either transport.
++	 * This is where a connection becomes loopback.  If the destination
++	 * address is local then we'd rather the messages flow through
++	 * loopback rather than either transport.
+ 	 */
+-	loop_trans = rds_trans_get_preferred(net, faddr, conn->c_dev_if);
+-	if (loop_trans) {
+-		rds_trans_put(loop_trans);
++	if (rds_conn_addr_is_local(net, faddr, conn->c_dev_if)) {
+ 		conn->c_loopback = 1;
+ 		if (trans->t_prefer_loopback) {
+ 			if (likely(is_outgoing)) {

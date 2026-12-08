@@ -1,1 +1,2 @@
-# none
+net/rds/connection.o
+net/rds/transport.o
