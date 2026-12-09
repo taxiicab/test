@@ -1,0 +1,7 @@
+=== drivers/input/touchscreen/ili210x.o
+  DESCEND objtool
+  CC [M]  drivers/input/touchscreen/ili210x.o
+  CHECK   drivers/input/touchscreen/ili210x.c
+drivers/input/touchscreen/ili210x.c:719 ili251x_firmware_write_to_ic() warn: right shifting more than type allows 16 vs 16
+drivers/input/touchscreen/ili210x.c:720 ili251x_firmware_write_to_ic() warn: right shifting more than type allows 16 vs 16
+RESULT=0
