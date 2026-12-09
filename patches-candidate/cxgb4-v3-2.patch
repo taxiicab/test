@@ -1,0 +1,75 @@
+From b0479e3294ce64cc32268a08742499081d23882c Mon Sep 17 00:00:00 2001
+From: Aibing Chen <chenaibing@cmss.chinamobile.com>
+Date: Wed, 9 Dec 2026 17:30:25 +0800
+Subject: [PATCH net-next v3 2/2] cxgb4: use scnprintf() for fw_version
+
+get_drvinfo() formats the firmware and TP revisions into
+info->fw_version, a fixed ETHTOOL_FWVERS_LEN (32) byte field of the
+ethtool_drvinfo UAPI structure:
+
+  snprintf(info->fw_version, sizeof(info->fw_version),
+           "%u.%u.%u.%u, TP %u.%u.%u.%u", ...);
+
+The eight values are u8, so the format can produce up to 35 bytes.  The
+snprintf() call is bounded, but gcc reports it in a W=1 build and
+CONFIG_WERROR turns that into a build failure:
+
+  cxgb4_ethtool.c:209:52: error: '%u' directive output may be truncated
+    writing between 1 and 3 bytes into a region of size between 0 and 14
+    [-Werror=format-truncation=]
+
+Use scnprintf(), which is not a compiler builtin, so the warning goes
+away and the call site states that a short string is acceptable.  The
+field is part of the ethtool_drvinfo UAPI and cannot grow, so a long
+version string is still cut, just as it is today.
+
+Reported-by: kernel test robot <lkp@intel.com>
+Link: https://lore.kernel.org/oe-kbuild-all/202604141419.a4vuNBN7-lkp@intel.com/
+Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
+---
+ .../ethernet/chelsio/cxgb4/cxgb4_ethtool.c    | 28 +++++++++----------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
+
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+index 0092bc16f..7b892bf18 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
++++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+@@ -205,24 +205,24 @@ static void get_drvinfo(struct net_device *dev, struct ethtool_drvinfo *info)
+ 	info->regdump_len = get_regs_len(dev);
+ 
+ 	if (adapter->params.fw_vers)
+-		snprintf(info->fw_version, sizeof(info->fw_version),
+-			 "%u.%u.%u.%u, TP %u.%u.%u.%u",
+-			 FW_HDR_FW_VER_MAJOR_G(adapter->params.fw_vers),
+-			 FW_HDR_FW_VER_MINOR_G(adapter->params.fw_vers),
+-			 FW_HDR_FW_VER_MICRO_G(adapter->params.fw_vers),
+-			 FW_HDR_FW_VER_BUILD_G(adapter->params.fw_vers),
+-			 FW_HDR_FW_VER_MAJOR_G(adapter->params.tp_vers),
+-			 FW_HDR_FW_VER_MINOR_G(adapter->params.tp_vers),
+-			 FW_HDR_FW_VER_MICRO_G(adapter->params.tp_vers),
+-			 FW_HDR_FW_VER_BUILD_G(adapter->params.tp_vers));
++		scnprintf(info->fw_version, sizeof(info->fw_version),
++			  "%u.%u.%u.%u, TP %u.%u.%u.%u",
++			  FW_HDR_FW_VER_MAJOR_G(adapter->params.fw_vers),
++			  FW_HDR_FW_VER_MINOR_G(adapter->params.fw_vers),
++			  FW_HDR_FW_VER_MICRO_G(adapter->params.fw_vers),
++			  FW_HDR_FW_VER_BUILD_G(adapter->params.fw_vers),
++			  FW_HDR_FW_VER_MAJOR_G(adapter->params.tp_vers),
++			  FW_HDR_FW_VER_MINOR_G(adapter->params.tp_vers),
++			  FW_HDR_FW_VER_MICRO_G(adapter->params.tp_vers),
++			  FW_HDR_FW_VER_BUILD_G(adapter->params.tp_vers));
+ 
+ 	if (!t4_get_exprom_version(adapter, &exprom_vers))
+ 		snprintf(info->erom_version, sizeof(info->erom_version),
+ 			 "%u.%u.%u.%u",
+-			 FW_HDR_FW_VER_MAJOR_G(exprom_vers),
+-			 FW_HDR_FW_VER_MINOR_G(exprom_vers),
+-			 FW_HDR_FW_VER_MICRO_G(exprom_vers),
+-			 FW_HDR_FW_VER_BUILD_G(exprom_vers));
++			  FW_HDR_FW_VER_MAJOR_G(exprom_vers),
++			  FW_HDR_FW_VER_MINOR_G(exprom_vers),
++			  FW_HDR_FW_VER_MICRO_G(exprom_vers),
++			  FW_HDR_FW_VER_BUILD_G(exprom_vers));
+ 	info->n_priv_flags = ARRAY_SIZE(cxgb4_priv_flags_strings);
+ }
+ 
