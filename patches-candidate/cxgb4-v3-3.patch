@@ -1,0 +1,40 @@
+From 6b359b26ff3c72874a2de9a0b0df1168c7bcc342 Mon Sep 17 00:00:00 2001
+From: Aibing Chen <chenaibing@cmss.chinamobile.com>
+Date: Wed, 9 Dec 2026 17:51:30 +0800
+Subject: [PATCH net-next v3 3/4] cxgb4vf: size the MSI-X interrupt name buffer
+
+msix_info[].desc is a 22 byte array and name_msix_vecs() passes
+sizeof(desc) - 1 to snprintf(), so only 20 characters are available for
+the name.  The names are built from the interface name (up to IFNAMSIZ -
+1 characters) plus "-" and a queue index that is an int, so up to 27
+characters are needed.  gcc reports it in a W=1 build and CONFIG_WERROR
+turns it into a build failure:
+
+  cxgb4vf_main.c:371:38: error: '%d' directive output may be truncated
+    writing between 1 and 11 bytes into a region of size between 5 and 20
+    [-Werror=format-truncation=]
+
+Size desc[] for the worst case, IFNAMSIZ + 13 bytes, so that a port name
+of 15 characters plus a two-digit queue index no longer cuts the name
+that /proc/interrupts shows.
+
+Reported-by: kernel test robot <lkp@intel.com>
+Link: https://lore.kernel.org/oe-kbuild-all/202604141419.a4vuNBN7-lkp@intel.com/
+Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
+---
+ drivers/net/ethernet/chelsio/cxgb4vf/adapter.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/net/ethernet/chelsio/cxgb4vf/adapter.h b/drivers/net/ethernet/chelsio/cxgb4vf/adapter.h
+index 03cb1410d..1494bec6a 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4vf/adapter.h
++++ b/drivers/net/ethernet/chelsio/cxgb4vf/adapter.h
+@@ -379,7 +379,7 @@ struct adapter {
+ 	/* queue and interrupt resources */
+ 	struct {
+ 		unsigned short vec;
+-		char desc[22];
++		char desc[IFNAMSIZ + 13];
+ 	} msix_info[MSIX_ENTRIES];
+ 	struct sge sge;
+ 

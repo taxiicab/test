@@ -1,7 +1,7 @@
 From 65e29f24a49dd59bf36a08221fe7858f99ea23b8 Mon Sep 17 00:00:00 2001
 From: Aibing Chen <chenaibing@cmss.chinamobile.com>
 Date: Wed, 9 Dec 2026 17:30:24 +0800
-Subject: [PATCH net-next v3 1/2] cxgb4: size the MSI-X interrupt name buffer
+Subject: [PATCH net-next v3 1/4] cxgb4: size the MSI-X interrupt name buffer
 
 The MSI-X interrupt names are assembled with snprintf() into
 adap->msix_info[].desc[IFNAMSIZ + 10], from adap->port[0]->name (up to

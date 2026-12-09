@@ -1,7 +1,7 @@
 From b0479e3294ce64cc32268a08742499081d23882c Mon Sep 17 00:00:00 2001
 From: Aibing Chen <chenaibing@cmss.chinamobile.com>
 Date: Wed, 9 Dec 2026 17:30:25 +0800
-Subject: [PATCH net-next v3 2/2] cxgb4: use scnprintf() for fw_version
+Subject: [PATCH net-next v3 2/4] cxgb4: use scnprintf() for fw_version
 
 get_drvinfo() formats the firmware and TP revisions into
 info->fw_version, a fixed ETHTOOL_FWVERS_LEN (32) byte field of the

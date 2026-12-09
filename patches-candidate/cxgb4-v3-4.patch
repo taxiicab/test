@@ -1,0 +1,58 @@
+From 9437f1a48d2545cf02329c3834d7f92387eec16d Mon Sep 17 00:00:00 2001
+From: Aibing Chen <chenaibing@cmss.chinamobile.com>
+Date: Wed, 9 Dec 2026 17:51:30 +0800
+Subject: [PATCH net-next v3 4/4] cxgb4vf: use scnprintf() for fw_version
+
+get_drvinfo() formats the firmware and TP revisions into
+drvinfo->fw_version, a fixed ETHTOOL_FWVERS_LEN (32) byte field of the
+ethtool_drvinfo UAPI structure.  The eight values are u8, so the format
+can produce up to 35 bytes.  snprintf() is bounded, but gcc reports it
+in a W=1 build and CONFIG_WERROR turns that into a build failure:
+
+  cxgb4vf_main.c:1560:44: error: '%u' directive output may be truncated
+    writing between 1 and 3 bytes into a region of size between 0 and 14
+    [-Werror=format-truncation=]
+
+Use scnprintf(), which is not a compiler builtin, so the warning goes
+away and the call site states that a short string is acceptable.  The
+field is part of the UAPI and cannot grow, so a long version string is
+still cut, just as it is today.
+
+Reported-by: kernel test robot <lkp@intel.com>
+Link: https://lore.kernel.org/oe-kbuild-all/202604141419.a4vuNBN7-lkp@intel.com/
+Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
+---
+ .../ethernet/chelsio/cxgb4vf/cxgb4vf_main.c   | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/net/ethernet/chelsio/cxgb4vf/cxgb4vf_main.c b/drivers/net/ethernet/chelsio/cxgb4vf/cxgb4vf_main.c
+index 37b53cc64..784d7c0e6 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4vf/cxgb4vf_main.c
++++ b/drivers/net/ethernet/chelsio/cxgb4vf/cxgb4vf_main.c
+@@ -1556,16 +1556,16 @@ static void cxgb4vf_get_drvinfo(struct net_device *dev,
+ 	strscpy(drvinfo->driver, KBUILD_MODNAME, sizeof(drvinfo->driver));
+ 	strscpy(drvinfo->bus_info, pci_name(to_pci_dev(dev->dev.parent)),
+ 		sizeof(drvinfo->bus_info));
+-	snprintf(drvinfo->fw_version, sizeof(drvinfo->fw_version),
+-		 "%u.%u.%u.%u, TP %u.%u.%u.%u",
+-		 FW_HDR_FW_VER_MAJOR_G(adapter->params.dev.fwrev),
+-		 FW_HDR_FW_VER_MINOR_G(adapter->params.dev.fwrev),
+-		 FW_HDR_FW_VER_MICRO_G(adapter->params.dev.fwrev),
+-		 FW_HDR_FW_VER_BUILD_G(adapter->params.dev.fwrev),
+-		 FW_HDR_FW_VER_MAJOR_G(adapter->params.dev.tprev),
+-		 FW_HDR_FW_VER_MINOR_G(adapter->params.dev.tprev),
+-		 FW_HDR_FW_VER_MICRO_G(adapter->params.dev.tprev),
+-		 FW_HDR_FW_VER_BUILD_G(adapter->params.dev.tprev));
++	scnprintf(drvinfo->fw_version, sizeof(drvinfo->fw_version),
++		  "%u.%u.%u.%u, TP %u.%u.%u.%u",
++		  FW_HDR_FW_VER_MAJOR_G(adapter->params.dev.fwrev),
++		  FW_HDR_FW_VER_MINOR_G(adapter->params.dev.fwrev),
++		  FW_HDR_FW_VER_MICRO_G(adapter->params.dev.fwrev),
++		  FW_HDR_FW_VER_BUILD_G(adapter->params.dev.fwrev),
++		  FW_HDR_FW_VER_MAJOR_G(adapter->params.dev.tprev),
++		  FW_HDR_FW_VER_MINOR_G(adapter->params.dev.tprev),
++		  FW_HDR_FW_VER_MICRO_G(adapter->params.dev.tprev),
++		  FW_HDR_FW_VER_BUILD_G(adapter->params.dev.tprev));
+ }
+ 
+ /*
