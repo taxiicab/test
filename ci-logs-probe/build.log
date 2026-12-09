@@ -1,0 +1,1803 @@
+=== make plain drivers/net/ethernet/chelsio/cxgb/cxgb2.o
+  DESCEND objtool
+  CC [M]  drivers/net/ethernet/chelsio/cxgb/cxgb2.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb/cxgb2.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb/cxgb2.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb/cxgb2.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb/cxgb2.o
+=== make plain drivers/net/ethernet/chelsio/cxgb/espi.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb/espi.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb/espi.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb/espi.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb/espi.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb/espi.o
+=== make plain drivers/net/ethernet/chelsio/cxgb/mv88e1xxx.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb/mv88e1xxx.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb/mv88e1xxx.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb/mv88e1xxx.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb/mv88e1xxx.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb/mv88e1xxx.o
+=== make plain drivers/net/ethernet/chelsio/cxgb/mv88x201x.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb/mv88x201x.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb/mv88x201x.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb/mv88x201x.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb/mv88x201x.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb/mv88x201x.o
+=== make plain drivers/net/ethernet/chelsio/cxgb/my3126.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb/my3126.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb/my3126.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb/my3126.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb/my3126.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb/my3126.o
+=== make plain drivers/net/ethernet/chelsio/cxgb/pm3393.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb/pm3393.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb/pm3393.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb/pm3393.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb/pm3393.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb/pm3393.o
+=== make plain drivers/net/ethernet/chelsio/cxgb/sge.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb/sge.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb/sge.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb/sge.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb/sge.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb/sge.o
+=== make plain drivers/net/ethernet/chelsio/cxgb/subr.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb/subr.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb/subr.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb/subr.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb/subr.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb/subr.o
+=== make plain drivers/net/ethernet/chelsio/cxgb/tp.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb/tp.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb/tp.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb/tp.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb/tp.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb/tp.o
+=== make plain drivers/net/ethernet/chelsio/cxgb/vsc7326.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb/vsc7326.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb/vsc7326.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb/vsc7326.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb/vsc7326.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb/vsc7326.o
+=== make plain drivers/net/ethernet/chelsio/cxgb3/ael1002.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb3/ael1002.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb3/ael1002.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb3/ael1002.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb3/ael1002.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb3/ael1002.o
+=== make plain drivers/net/ethernet/chelsio/cxgb3/aq100x.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb3/aq100x.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb3/aq100x.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb3/aq100x.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb3/aq100x.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb3/aq100x.o
+=== make plain drivers/net/ethernet/chelsio/cxgb3/cxgb3_main.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb3/cxgb3_main.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb3/cxgb3_main.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb3/cxgb3_main.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb3/cxgb3_main.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb3/cxgb3_main.o
+=== make plain drivers/net/ethernet/chelsio/cxgb3/cxgb3_offload.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb3/cxgb3_offload.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb3/cxgb3_offload.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb3/cxgb3_offload.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb3/cxgb3_offload.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb3/cxgb3_offload.o
+=== make plain drivers/net/ethernet/chelsio/cxgb3/l2t.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb3/l2t.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb3/l2t.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb3/l2t.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb3/l2t.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb3/l2t.o
+=== make plain drivers/net/ethernet/chelsio/cxgb3/mc5.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb3/mc5.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb3/mc5.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb3/mc5.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb3/mc5.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb3/mc5.o
+=== make plain drivers/net/ethernet/chelsio/cxgb3/sge.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb3/sge.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb3/sge.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb3/sge.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb3/sge.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb3/sge.o
+=== make plain drivers/net/ethernet/chelsio/cxgb3/t3_hw.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb3/t3_hw.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb3/t3_hw.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb3/t3_hw.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb3/t3_hw.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb3/t3_hw.o
+=== make plain drivers/net/ethernet/chelsio/cxgb3/vsc8211.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb3/vsc8211.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb3/vsc8211.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb3/vsc8211.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb3/vsc8211.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb3/vsc8211.o
+=== make plain drivers/net/ethernet/chelsio/cxgb3/xgmac.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb3/xgmac.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb3/xgmac.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb3/xgmac.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb3/xgmac.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb3/xgmac.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4/clip_tbl.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/clip_tbl.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4/clip_tbl.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4/clip_tbl.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/clip_tbl.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb4/clip_tbl.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4/cudbg_common.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cudbg_common.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4/cudbg_common.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4/cudbg_common.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cudbg_common.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb4/cudbg_common.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4/cudbg_lib.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cudbg_lib.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4/cudbg_lib.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4/cudbg_lib.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cudbg_lib.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb4/cudbg_lib.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4/cudbg_zlib.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cudbg_zlib.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4/cudbg_zlib.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4/cudbg_zlib.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cudbg_zlib.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb4/cudbg_zlib.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4/cxgb4_cudbg.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_cudbg.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4/cxgb4_cudbg.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4/cxgb4_cudbg.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_cudbg.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb4/cxgb4_cudbg.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4/cxgb4_dcb.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_dcb.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4/cxgb4_dcb.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4/cxgb4_dcb.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_dcb.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb4/cxgb4_dcb.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.o
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c: In function ‘get_drvinfo’:
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c:209:52: error: ‘%u’ directive output may be truncated writing between 1 and 3 bytes into a region of size between 0 and 14 [-Werror=format-truncation=]
+  209 |                          "%u.%u.%u.%u, TP %u.%u.%u.%u",
+      |                                                    ^~
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c:209:26: note: directive argument in the range [0, 255]
+  209 |                          "%u.%u.%u.%u, TP %u.%u.%u.%u",
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c:208:17: note: ‘snprintf’ output between 20 and 36 bytes into a destination of size 32
+  208 |                 snprintf(info->fw_version, sizeof(info->fw_version),
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  209 |                          "%u.%u.%u.%u, TP %u.%u.%u.%u",
+      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  210 |                          FW_HDR_FW_VER_MAJOR_G(adapter->params.fw_vers),
+      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  211 |                          FW_HDR_FW_VER_MINOR_G(adapter->params.fw_vers),
+      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  212 |                          FW_HDR_FW_VER_MICRO_G(adapter->params.fw_vers),
+      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  213 |                          FW_HDR_FW_VER_BUILD_G(adapter->params.fw_vers),
+      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  214 |                          FW_HDR_FW_VER_MAJOR_G(adapter->params.tp_vers),
+      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  215 |                          FW_HDR_FW_VER_MINOR_G(adapter->params.tp_vers),
+      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  216 |                          FW_HDR_FW_VER_MICRO_G(adapter->params.tp_vers),
+      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  217 |                          FW_HDR_FW_VER_BUILD_G(adapter->params.tp_vers));
+      |                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make[7]: *** [scripts/Makefile.build:290: drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.o] Error 1
+make[6]: *** [scripts/Makefile.build:572: drivers/net/ethernet/chelsio/cxgb4] Error 2
+make[5]: *** [scripts/Makefile.build:572: drivers/net/ethernet/chelsio] Error 2
+make[4]: *** [scripts/Makefile.build:572: drivers/net/ethernet] Error 2
+make[3]: *** [scripts/Makefile.build:572: drivers/net] Error 2
+make[2]: *** [scripts/Makefile.build:572: drivers] Error 2
+make[1]: *** [/home/runner/work/_temp/linux/Makefile:2244: .] Error 2
+make: *** [Makefile:248: __sub-make] Error 2
+FAIL [W=1] drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4/cxgb4_fcoe.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_fcoe.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4/cxgb4_fcoe.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4/cxgb4_fcoe.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_fcoe.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb4/cxgb4_fcoe.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4/cxgb4_filter.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_filter.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4/cxgb4_filter.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4/cxgb4_filter.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_filter.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb4/cxgb4_filter.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.o
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c: In function ‘setup_sge_queues’:
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c:1074:48: error: ‘%d’ directive output may be truncated writing between 1 and 11 bytes into a region of size between 8 and 23 [-Werror=format-truncation=]
+ 1074 |                                          "%s-Rx%d", dev->name, j);
+      |                                                ^~
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c:1074:42: note: directive argument in the range [-2147483641, 254]
+ 1074 |                                          "%s-Rx%d", dev->name, j);
+      |                                          ^~~~~~~~~
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c:1072:33: note: ‘snprintf’ output between 5 and 30 bytes into a destination of size 26
+ 1072 |                                 snprintf(adap->msix_info[msix].desc,
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1073 |                                          sizeof(adap->msix_info[msix].desc),
+      |                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1074 |                                          "%s-Rx%d", dev->name, j);
+      |                                          ~~~~~~~~~~~~~~~~~~~~~~~~
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c: In function ‘cxgb4_port_mirror_alloc_queues’:
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c:1356:47: error: ‘%d’ directive output may be truncated writing between 1 and 5 bytes into a region of size between 1 and 16 [-Werror=format-truncation=]
+ 1356 |                                  "%s-mirrorrxq%d", dev->name, i);
+      |                                               ^~
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c:1356:34: note: directive argument in the range [0, 65534]
+ 1356 |                                  "%s-mirrorrxq%d", dev->name, i);
+      |                                  ^~~~~~~~~~~~~~~~
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c:1354:25: note: ‘snprintf’ output between 12 and 31 bytes into a destination of size 26
+ 1354 |                         snprintf(mirror_rxq->msix->desc,
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1355 |                                  sizeof(mirror_rxq->msix->desc),
+      |                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1356 |                                  "%s-mirrorrxq%d", dev->name, i);
+      |                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make[7]: *** [scripts/Makefile.build:290: drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.o] Error 1
+make[6]: *** [scripts/Makefile.build:572: drivers/net/ethernet/chelsio/cxgb4] Error 2
+make[5]: *** [scripts/Makefile.build:572: drivers/net/ethernet/chelsio] Error 2
+make[4]: *** [scripts/Makefile.build:572: drivers/net/ethernet] Error 2
+make[3]: *** [scripts/Makefile.build:572: drivers/net] Error 2
+make[2]: *** [scripts/Makefile.build:572: drivers] Error 2
+make[1]: *** [/home/runner/work/_temp/linux/Makefile:2244: .] Error 2
+make: *** [Makefile:248: __sub-make] Error 2
+FAIL [W=1] drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4/cxgb4_mps.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_mps.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4/cxgb4_mps.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4/cxgb4_mps.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_mps.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb4/cxgb4_mps.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4/cxgb4_ptp.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_ptp.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4/cxgb4_ptp.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4/cxgb4_ptp.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_ptp.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb4/cxgb4_ptp.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_flower.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_flower.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_flower.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_flower.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_flower.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_flower.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_matchall.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_matchall.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_matchall.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_matchall.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_matchall.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_matchall.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_mqprio.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_mqprio.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_mqprio.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_mqprio.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_mqprio.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_mqprio.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_u32.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_u32.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_u32.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_u32.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_u32.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_u32.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4/cxgb4_thermal.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_thermal.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4/cxgb4_thermal.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4/cxgb4_thermal.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_thermal.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb4/cxgb4_thermal.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.o
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.c: In function ‘alloc_uld_rxqs’:
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.c:141:38: error: ‘%s’ directive output may be truncated writing up to 15 bytes into a region of size between 10 and 25 [-Werror=format-truncation=]
+  141 |                                  "%s-%s%d",
+      |                                      ^~
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.c:141:34: note: directive argument in the range [0, 131069]
+  141 |                                  "%s-%s%d",
+      |                                  ^~~~~~~~~
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.c:139:25: note: ‘snprintf’ output between 3 and 38 bytes into a destination of size 26
+  139 |                         snprintf(adap->msix_info[msi_idx].desc,
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  140 |                                  sizeof(adap->msix_info[msi_idx].desc),
+      |                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  141 |                                  "%s-%s%d",
+      |                                  ~~~~~~~~~~
+  142 |                                  adap->port[0]->name, rxq_info->name, i);
+      |                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make[7]: *** [scripts/Makefile.build:290: drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.o] Error 1
+make[6]: *** [scripts/Makefile.build:572: drivers/net/ethernet/chelsio/cxgb4] Error 2
+make[5]: *** [scripts/Makefile.build:572: drivers/net/ethernet/chelsio] Error 2
+make[4]: *** [scripts/Makefile.build:572: drivers/net/ethernet] Error 2
+make[3]: *** [scripts/Makefile.build:572: drivers/net] Error 2
+make[2]: *** [scripts/Makefile.build:572: drivers] Error 2
+make[1]: *** [/home/runner/work/_temp/linux/Makefile:2244: .] Error 2
+make: *** [Makefile:248: __sub-make] Error 2
+FAIL [W=1] drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4/l2t.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/l2t.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4/l2t.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4/l2t.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/l2t.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb4/l2t.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4/sched.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/sched.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4/sched.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4/sched.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/sched.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb4/sched.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4/sge.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/sge.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4/sge.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4/sge.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/sge.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb4/sge.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4/smt.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/smt.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4/smt.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4/smt.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/smt.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb4/smt.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4/srq.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/srq.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4/srq.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4/srq.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/srq.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb4/srq.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4/t4_hw.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/t4_hw.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4/t4_hw.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4/t4_hw.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4/t4_hw.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb4/t4_hw.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4vf/cxgb4vf_main.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4vf/cxgb4vf_main.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4vf/cxgb4vf_main.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4vf/cxgb4vf_main.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4vf/cxgb4vf_main.o
+drivers/net/ethernet/chelsio/cxgb4vf/cxgb4vf_main.c: In function ‘cxgb4vf_get_drvinfo’:
+drivers/net/ethernet/chelsio/cxgb4vf/cxgb4vf_main.c:1560:44: error: ‘%u’ directive output may be truncated writing between 1 and 3 bytes into a region of size between 0 and 14 [-Werror=format-truncation=]
+ 1560 |                  "%u.%u.%u.%u, TP %u.%u.%u.%u",
+      |                                            ^~
+drivers/net/ethernet/chelsio/cxgb4vf/cxgb4vf_main.c:1560:18: note: directive argument in the range [0, 255]
+ 1560 |                  "%u.%u.%u.%u, TP %u.%u.%u.%u",
+      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+drivers/net/ethernet/chelsio/cxgb4vf/cxgb4vf_main.c:1559:9: note: ‘snprintf’ output between 20 and 36 bytes into a destination of size 32
+ 1559 |         snprintf(drvinfo->fw_version, sizeof(drvinfo->fw_version),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1560 |                  "%u.%u.%u.%u, TP %u.%u.%u.%u",
+      |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1561 |                  FW_HDR_FW_VER_MAJOR_G(adapter->params.dev.fwrev),
+      |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1562 |                  FW_HDR_FW_VER_MINOR_G(adapter->params.dev.fwrev),
+      |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1563 |                  FW_HDR_FW_VER_MICRO_G(adapter->params.dev.fwrev),
+      |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1564 |                  FW_HDR_FW_VER_BUILD_G(adapter->params.dev.fwrev),
+      |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1565 |                  FW_HDR_FW_VER_MAJOR_G(adapter->params.dev.tprev),
+      |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1566 |                  FW_HDR_FW_VER_MINOR_G(adapter->params.dev.tprev),
+      |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1567 |                  FW_HDR_FW_VER_MICRO_G(adapter->params.dev.tprev),
+      |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1568 |                  FW_HDR_FW_VER_BUILD_G(adapter->params.dev.tprev));
+      |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+drivers/net/ethernet/chelsio/cxgb4vf/cxgb4vf_main.c: In function ‘adapter_up’:
+drivers/net/ethernet/chelsio/cxgb4vf/cxgb4vf_main.c:371:38: error: ‘%d’ directive output may be truncated writing between 1 and 11 bytes into a region of size between 5 and 20 [-Werror=format-truncation=]
+  371 |                                  "%s-%d", dev->name, qs);
+      |                                      ^~
+In function ‘name_msix_vecs’,
+    inlined from ‘adapter_up’ at drivers/net/ethernet/chelsio/cxgb4vf/cxgb4vf_main.c:778:4:
+drivers/net/ethernet/chelsio/cxgb4vf/cxgb4vf_main.c:371:34: note: directive argument in the range [-2147483641, 254]
+  371 |                                  "%s-%d", dev->name, qs);
+      |                                  ^~~~~~~
+drivers/net/ethernet/chelsio/cxgb4vf/cxgb4vf_main.c:370:25: note: ‘snprintf’ output between 3 and 28 bytes into a destination of size 21
+  370 |                         snprintf(adapter->msix_info[msi].desc, namelen,
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  371 |                                  "%s-%d", dev->name, qs);
+      |                                  ~~~~~~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make[7]: *** [scripts/Makefile.build:290: drivers/net/ethernet/chelsio/cxgb4vf/cxgb4vf_main.o] Error 1
+make[6]: *** [scripts/Makefile.build:572: drivers/net/ethernet/chelsio/cxgb4vf] Error 2
+make[5]: *** [scripts/Makefile.build:572: drivers/net/ethernet/chelsio] Error 2
+make[4]: *** [scripts/Makefile.build:572: drivers/net/ethernet] Error 2
+make[3]: *** [scripts/Makefile.build:572: drivers/net] Error 2
+make[2]: *** [scripts/Makefile.build:572: drivers] Error 2
+make[1]: *** [/home/runner/work/_temp/linux/Makefile:2244: .] Error 2
+make: *** [Makefile:248: __sub-make] Error 2
+FAIL [W=1] drivers/net/ethernet/chelsio/cxgb4vf/cxgb4vf_main.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4vf/sge.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4vf/sge.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4vf/sge.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4vf/sge.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4vf/sge.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb4vf/sge.o
+=== make plain drivers/net/ethernet/chelsio/cxgb4vf/t4vf_hw.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4vf/t4vf_hw.o
+OK   [plain] drivers/net/ethernet/chelsio/cxgb4vf/t4vf_hw.o
+=== make W=1 drivers/net/ethernet/chelsio/cxgb4vf/t4vf_hw.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/cxgb4vf/t4vf_hw.o
+OK   [W=1] drivers/net/ethernet/chelsio/cxgb4vf/t4vf_hw.o
+=== make plain drivers/net/ethernet/chelsio/inline_crypto/ch_ipsec/chcr_ipsec.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/inline_crypto/ch_ipsec/chcr_ipsec.o
+OK   [plain] drivers/net/ethernet/chelsio/inline_crypto/ch_ipsec/chcr_ipsec.o
+=== make W=1 drivers/net/ethernet/chelsio/inline_crypto/ch_ipsec/chcr_ipsec.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/inline_crypto/ch_ipsec/chcr_ipsec.o
+OK   [W=1] drivers/net/ethernet/chelsio/inline_crypto/ch_ipsec/chcr_ipsec.o
+=== make plain drivers/net/ethernet/chelsio/inline_crypto/ch_ktls/chcr_ktls.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/inline_crypto/ch_ktls/chcr_ktls.o
+OK   [plain] drivers/net/ethernet/chelsio/inline_crypto/ch_ktls/chcr_ktls.o
+=== make W=1 drivers/net/ethernet/chelsio/inline_crypto/ch_ktls/chcr_ktls.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/inline_crypto/ch_ktls/chcr_ktls.o
+OK   [W=1] drivers/net/ethernet/chelsio/inline_crypto/ch_ktls/chcr_ktls.o
+=== make plain drivers/net/ethernet/chelsio/libcxgb/libcxgb_cm.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/libcxgb/libcxgb_cm.o
+OK   [plain] drivers/net/ethernet/chelsio/libcxgb/libcxgb_cm.o
+=== make W=1 drivers/net/ethernet/chelsio/libcxgb/libcxgb_cm.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/libcxgb/libcxgb_cm.o
+OK   [W=1] drivers/net/ethernet/chelsio/libcxgb/libcxgb_cm.o
+=== make plain drivers/net/ethernet/chelsio/libcxgb/libcxgb_ppm.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/libcxgb/libcxgb_ppm.o
+OK   [plain] drivers/net/ethernet/chelsio/libcxgb/libcxgb_ppm.o
+=== make W=1 drivers/net/ethernet/chelsio/libcxgb/libcxgb_ppm.o
+  DESCEND objtool
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/x86/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  CC [M]  drivers/net/ethernet/chelsio/libcxgb/libcxgb_ppm.o
+OK   [W=1] drivers/net/ethernet/chelsio/libcxgb/libcxgb_ppm.o
+RESULT=1
